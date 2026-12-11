@@ -3,6 +3,7 @@
 #include <iostream>
 #include <iomanip>
 #include <vector>
+#include <unordered_map>
 #include <string>
 #include "RepairOrder.h"
 using namespace std;
@@ -17,13 +18,18 @@ const int STATUS_WIDTH = 12;
 // Function prototypes
 void loadOrders(vector<RepairOrder>&);
 void displayOrders(const vector<RepairOrder>&);
+void buildHashTable(const vector<RepairOrder>&, unordered_map<int, int>&);
+void searchOrder(const vector<RepairOrder>&, const unordered_map<int, int>&);
 
 int main() {
     vector<RepairOrder> orders;
+    unordered_map<int, int> orderMap;
 
     loadOrders(orders);
+    buildHashTable(orders, orderMap);
 
     cout << orders.size() << " repair orders loaded." << endl;
+    cout << orderMap.size() << " hash table entries created." << endl;
 
     int choice = 0;
 
@@ -131,4 +137,40 @@ void displayOrders(const vector<RepairOrder>& orders) {
     }
 
     cout << "\nTotal repair orders: " << orders.size() << endl;
+}
+
+// buildHashTable() maps repair order IDs to vector indexes
+// arguments: constant reference to a vector and reference to a hash table
+// returns: nothing
+void buildHashTable(const vector<RepairOrder>& orders,
+                    unordered_map<int, int>& orderMap) {
+    for (int i = 0; i < static_cast<int>(orders.size()); i++) {
+        orderMap[orders[i].getId()] = i;
+    }
+}
+
+// searchOrder() searches for a repair order by its ID
+// arguments: constant references to a vector and a hash table
+// returns: nothing
+void searchOrder(const vector<RepairOrder>& orders,
+                 const unordered_map<int, int>& orderMap) {
+    int id;
+
+    cout << "Enter repair order ID: ";
+    if (!(cin >> id)) {
+        cout << "Invalid input." << endl;
+        return;
+    }
+
+    auto it = orderMap.find(id);
+
+    if (it == orderMap.end()) {
+        cout << "Repair order not found." << endl;
+        return;
+    }
+
+    const RepairOrder& order = orders[it->second];
+
+    cout << "\nRepair Order Found\n";
+    
 }
