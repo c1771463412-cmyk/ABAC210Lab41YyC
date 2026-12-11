@@ -1,0 +1,134 @@
+// COMSC-210-5293 | Lab 41 | Yuyi Chen
+
+#include <iostream>
+#include <iomanip>
+#include <vector>
+#include <string>
+#include "RepairOrder.h"
+using namespace std;
+
+const int ID_WIDTH = 8;
+const int VEHICLE_WIDTH = 20;
+const int SERVICE_WIDTH = 25;
+const int COST_WIDTH = 12;
+const int PRIORITY_WIDTH = 12;
+const int STATUS_WIDTH = 12;
+
+// Function prototypes
+void loadOrders(vector<RepairOrder>&);
+void displayOrders(const vector<RepairOrder>&);
+
+int main() {
+    vector<RepairOrder> orders;
+
+    loadOrders(orders);
+
+    cout << orders.size() << " repair orders loaded." << endl;
+
+    int choice = 0;
+
+    do {
+        cout << "\n===== Auto Repair Shop Manager =====\n";
+        cout << "1. Display all repair orders\n";
+        cout << "2. Search repair order by ID\n";
+        cout << "3. Add regular repair to queue\n";
+        cout << "4. Display regular repair queue\n";
+        cout << "5. Process next regular repair\n";
+        cout << "6. Add urgent repair to priority queue\n";
+        cout << "7. Display urgent repair queue\n";
+        cout << "8. Process highest priority repair\n";
+        cout << "9. Exit\n";
+        cout << "Enter your choice: ";
+
+        if (!(cin >> choice)) {
+            cout << "Invalid input." << endl;
+            return 1;
+        }
+
+        switch (choice) {
+            case 1:
+                displayOrders(orders);
+                break;
+
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+                cout << "coming soon" << endl;
+                break;
+
+            case 9:
+                cout << "Thank you for using the program." << endl;
+                break;
+
+            default:
+                cout << "Invalid choice." << endl;
+        }
+
+    } while (choice != 9);
+
+    return 0;
+}
+
+// loadOrders() loads the initial repair orders into the vector
+// arguments: reference to a vector of repair orders
+// returns: nothing
+void loadOrders(vector<RepairOrder>& orders) {
+    orders.push_back(RepairOrder(1001, "BMW 330i", "Water Pump", 1880, 4));
+    orders.push_back(RepairOrder(1002, "Audi A4", "Oil Change", 150, 1));
+    orders.push_back(RepairOrder(1003, "Lexus IS350", "Brake Pads", 450, 3));
+    orders.push_back(RepairOrder(1004, "BMW M340i", "Spark Plugs", 320, 2));
+    orders.push_back(RepairOrder(1005, "Toyota Camry", "Coolant Leak", 600, 4));
+    orders.push_back(RepairOrder(1006, "Honda Civic", "Air Filter", 80, 1));
+    orders.push_back(RepairOrder(1007, "BMW M5", "Brake Failure", 2500, 5));
+    orders.push_back(RepairOrder(1008, "Mercedes C300", "Battery", 350, 2));
+    orders.push_back(RepairOrder(1009, "Porsche 911", "Tire Replacement", 1600, 3));
+    orders.push_back(RepairOrder(1010, "Toyota Corolla", "Oil Change", 90, 1));
+    orders.push_back(RepairOrder(1011, "Audi S5", "Transmission Service", 850, 3));
+    orders.push_back(RepairOrder(1012, "BMW X5", "Engine Mounts", 1200, 3));
+    orders.push_back(RepairOrder(1013, "Ford Mustang", "Drive Belt", 280, 2));
+    orders.push_back(RepairOrder(1014, "Honda Accord", "Alternator", 750, 4));
+    orders.push_back(RepairOrder(1015, "Lexus RX350", "Cabin Air Filter", 75, 1));
+    orders.push_back(RepairOrder(1016, "BMW M2", "Engine Overheating", 2100, 5));
+    orders.push_back(RepairOrder(1017, "Subaru WRX", "Clutch Replacement", 1800, 3));
+    orders.push_back(RepairOrder(1018, "Mazda MX5", "Wheel Alignment", 130, 2));
+    orders.push_back(RepairOrder(1019, "Mercedes E350", "Fuel Pump", 950, 4));
+    orders.push_back(RepairOrder(1020, "Porsche Cayenne", "Steering Failure", 3200, 5));
+}
+
+// displayOrders() displays all repair orders stored in the vector
+// arguments: constant reference to a vector of repair orders
+// returns: nothing
+void displayOrders(const vector<RepairOrder>& orders) {
+    cout << "\nAll Repair Orders\n\n";
+
+    cout << left
+         << setw(ID_WIDTH) << "ID"
+         << setw(VEHICLE_WIDTH) << "Vehicle"
+         << setw(SERVICE_WIDTH) << "Service"
+         << setw(COST_WIDTH) << "Cost ($)"
+         << setw(PRIORITY_WIDTH) << "Priority"
+         << setw(STATUS_WIDTH) << "Status" << endl;
+
+    cout << string(ID_WIDTH + VEHICLE_WIDTH + SERVICE_WIDTH +
+                   COST_WIDTH + PRIORITY_WIDTH + STATUS_WIDTH, '-')
+         << endl;
+
+    for (const RepairOrder& order : orders) {
+        cout << left
+             << setw(ID_WIDTH) << order.getId()
+             << setw(VEHICLE_WIDTH) << order.getVehicle()
+             << setw(SERVICE_WIDTH) << order.getService()
+             << setw(COST_WIDTH) << fixed << setprecision(2)
+             << order.getCost()
+             << setw(PRIORITY_WIDTH) << order.getPriority()
+             << setw(STATUS_WIDTH)
+             << (order.getCompleted() ? "Completed" : "Pending")
+             << endl;
+    }
+
+    cout << "\nTotal repair orders: " << orders.size() << endl;
+}
