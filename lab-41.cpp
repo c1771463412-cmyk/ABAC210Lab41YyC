@@ -27,6 +27,9 @@ void addRegularRepair(const vector<RepairOrder>&,
 void displayRegularQueue(const vector<RepairOrder>&,
                          const unordered_map<int, int>&,
                          const queue<int>&);
+void processRegularRepair(vector<RepairOrder>&,
+                          const unordered_map<int, int>&,
+                          queue<int>&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -77,6 +80,9 @@ int main() {
                 break;
 
             case 5:
+                processRegularRepair(orders, orderMap, regularQueue);
+                break;
+
             case 6:
             case 7:
             case 8:
@@ -299,3 +305,35 @@ void displayRegularQueue(const vector<RepairOrder>& orders,
          << regularQueue.size() << endl;
 }
 
+// processRegularRepair() processes the next regular repair order
+// arguments: reference to a vector, constant reference to a hash table, and reference to a queue
+// returns: nothing
+void processRegularRepair(vector<RepairOrder>& orders,
+                          const unordered_map<int, int>& orderMap,
+                          queue<int>& regularQueue) {
+    if (regularQueue.empty()) {
+        cout << "The regular repair queue is empty." << endl;
+        return;
+    }
+
+    int id = regularQueue.front();
+
+    RepairOrder& order = orders[orderMap.at(id)];
+
+    // Update the repair order status
+    order.setCompleted(true);
+
+    // Remove the completed repair order from the queue
+    regularQueue.pop();
+
+    cout << "\nRepair Order Completed\n";
+    cout << "ID: " << order.getId() << endl;
+    cout << "Vehicle: " << order.getVehicle() << endl;
+    cout << "Service: " << order.getService() << endl;
+    cout << "Cost: $" << fixed << setprecision(2)
+         << order.getCost() << endl;
+    cout << "Status: Completed" << endl;
+
+    cout << "\nRemaining regular repair orders: "
+         << regularQueue.size() << endl;
+}
