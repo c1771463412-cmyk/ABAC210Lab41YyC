@@ -57,6 +57,9 @@ int main() {
                 break;
 
             case 2:
+                searchOrder(orders, orderMap);
+                break;
+
             case 3:
             case 4:
             case 5:
@@ -172,5 +175,12 @@ void searchOrder(const vector<RepairOrder>& orders,
     const RepairOrder& order = orders[it->second];
 
     cout << "\nRepair Order Found\n";
-    
+    cout << "ID: " << order.getId() << endl;
+    cout << "Vehicle: " << order.getVehicle() << endl;
+    cout << "Service: " << order.getService() << endl;
+    cout << "Cost: $" << fixed << setprecision(2)
+         << order.getCost() << endl;
+    cout << "Priority: " << order.getPriority() << endl;
+    cout << "Status: " << (order.getCompleted() ? "Completed" : "Pending")
+         << endl;
 }
