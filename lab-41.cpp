@@ -4,6 +4,7 @@
 #include <iomanip>
 #include <vector>
 #include <unordered_map>
+#include <queue>
 #include <string>
 #include "RepairOrder.h"
 using namespace std;
@@ -14,16 +15,20 @@ const int SERVICE_WIDTH = 25;
 const int COST_WIDTH = 12;
 const int PRIORITY_WIDTH = 12;
 const int STATUS_WIDTH = 12;
+const int MAX_REGULAR_PRIORITY = 3;
 
 // Function prototypes
 void loadOrders(vector<RepairOrder>&);
 void displayOrders(const vector<RepairOrder>&);
 void buildHashTable(const vector<RepairOrder>&, unordered_map<int, int>&);
 void searchOrder(const vector<RepairOrder>&, const unordered_map<int, int>&);
+void addRegularRepair(const vector<RepairOrder>&,
+                      const unordered_map<int, int>&, queue<int>&);
 
 int main() {
     vector<RepairOrder> orders;
     unordered_map<int, int> orderMap;
+    queue<int> regularQueue;
 
     loadOrders(orders);
     buildHashTable(orders, orderMap);
@@ -61,6 +66,9 @@ int main() {
                 break;
 
             case 3:
+                addRegularRepair(orders, orderMap, regularQueue);
+                break;
+
             case 4:
             case 5:
             case 6:
@@ -184,3 +192,58 @@ void searchOrder(const vector<RepairOrder>& orders,
     cout << "Status: " << (order.getCompleted() ? "Completed" : "Pending")
          << endl;
 }
+
+// addRegularRepair() adds a regular repair order to the queue
+// arguments: constant references to a vector and a hash table, reference to a queue
+// returns: nothing
+void addRegularRepair(const vector<RepairOrder>& orders,
+                      const unordered_map<int, int>& orderMap,
+                      queue<int>& regularQueue) {
+    int id;
+
+    cout << "Enter repair order ID: ";
+    if (!(cin >> id)) {
+        cout << "Invalid input." << endl;
+        return;
+    }
+
+    auto it = orderMap.find(id);
+
+    if (it == orderMap.end()) {
+        cout << "Repair order not found." << endl;
+        return;
+    }
+
+    const RepairOrder& order = orders[it->second];
+
+    // Check if the repair order has already been completed
+    if (order.getCompleted()) {
+        cout << "Repair order already completed." << endl;
+        return;
+    }
+
+    // Check if the repair order is urgent
+    if (order.getPriority() > MAX_REGULAR_PRIORITY) {
+        cout << "This is an urgent repair order." << endl;
+        return;
+    }
+
+    // Check if the repair order is already in the queue
+    queue<int> temp = regularQueue;
+
+    while (!temp.empty()) {
+        if (temp.front() == id) {
+            cout << "Repair order is already in the queue." << endl;
+            return;
+        }
+
+        temp.pop();
+    }
+
+    // Add the repair order to the regular queue
+    regularQueue.push(id);
+
+    cout << "Repair order " << id
+         << " added to the regular repair queue." << endl;
+}
+
