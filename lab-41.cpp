@@ -24,6 +24,9 @@ void buildHashTable(const vector<RepairOrder>&, unordered_map<int, int>&);
 void searchOrder(const vector<RepairOrder>&, const unordered_map<int, int>&);
 void addRegularRepair(const vector<RepairOrder>&,
                       const unordered_map<int, int>&, queue<int>&);
+void displayRegularQueue(const vector<RepairOrder>&,
+                         const unordered_map<int, int>&,
+                         const queue<int>&);
 
 int main() {
     vector<RepairOrder> orders;
@@ -70,6 +73,9 @@ int main() {
                 break;
 
             case 4:
+                displayRegularQueue(orders, orderMap, regularQueue);
+                break;
+
             case 5:
             case 6:
             case 7:
@@ -245,5 +251,51 @@ void addRegularRepair(const vector<RepairOrder>& orders,
 
     cout << "Repair order " << id
          << " added to the regular repair queue." << endl;
+}
+
+// displayRegularQueue() displays all regular repair orders in the queue
+// arguments: constant references to a vector, a hash table, and a queue
+// returns: nothing
+void displayRegularQueue(const vector<RepairOrder>& orders,
+                         const unordered_map<int, int>& orderMap,
+                         const queue<int>& regularQueue) {
+    if (regularQueue.empty()) {
+        cout << "The regular repair queue is empty." << endl;
+        return;
+    }
+
+    queue<int> temp = regularQueue;
+
+    cout << "\nRegular Repair Queue (Front to Back)\n\n";
+
+    cout << left
+         << setw(ID_WIDTH) << "ID"
+         << setw(VEHICLE_WIDTH) << "Vehicle"
+         << setw(SERVICE_WIDTH) << "Service"
+         << setw(COST_WIDTH) << "Cost ($)"
+         << setw(PRIORITY_WIDTH) << "Priority" << endl;
+
+    cout << string(ID_WIDTH + VEHICLE_WIDTH + SERVICE_WIDTH +
+                   COST_WIDTH + PRIORITY_WIDTH, '-') << endl;
+
+    while (!temp.empty()) {
+        int id = temp.front();
+
+        const RepairOrder& order = orders[orderMap.at(id)];
+
+        cout << left
+             << setw(ID_WIDTH) << order.getId()
+             << setw(VEHICLE_WIDTH) << order.getVehicle()
+             << setw(SERVICE_WIDTH) << order.getService()
+             << setw(COST_WIDTH) << fixed << setprecision(2)
+             << order.getCost()
+             << setw(PRIORITY_WIDTH) << order.getPriority()
+             << endl;
+
+        temp.pop();
+    }
+
+    cout << "\nTotal regular repair orders: "
+         << regularQueue.size() << endl;
 }
 
